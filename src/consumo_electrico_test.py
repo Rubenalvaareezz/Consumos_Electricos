@@ -12,3 +12,6 @@ for e in ejercicio2.items():
     
 ejercicio3 = busca_vivienda_mayor_consumo_acumulado(lectura)
 print(ejercicio3)
+
+ejercicio4 = barrios_mayor_consumo_valle_medio(lectura, 3)
+print(ejercicio4)

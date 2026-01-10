@@ -1,7 +1,7 @@
 
 from collections import defaultdict
 import csv
-from typing import List, NamedTuple
+from typing import List, NamedTuple, Optional, Tuple
 from datetime import date, datetime
 IntervaloFechas = NamedTuple("IntervaloFechas",[("inicio", date), ("fin", date)])
 Factura = NamedTuple("Factura",
@@ -58,5 +58,18 @@ def busca_vivienda_mayor_consumo_acumulado(facturas: List[Factura]) ->tuple[str,
     maximo = max(res, key=lambda t:t[1])
     return maximo
 #Ejercicio 4
-
+def barrios_mayor_consumo_valle_medio(facturas: List[Factura], top_n: int) -> List[str]:
+    dicc = defaultdict(list)
+    for e in facturas:
+        dicc[e.barrio].append(e.consumo_valle)
+    res = []
+    for barrio, consumo in dicc.items():
+        res.append((barrio,sum(consumo)/len(consumo)))
+    maximo = sorted(res, key=lambda t:t[1],reverse=True)
+    ordendos = [t[0] for t in maximo[:top_n]]
+    return ordendos
+        
+#Ejercicio 5
+def compara_importe_tipos_factura(facturas: List[Factura], id_vivienda: str)-> Optional[Tuple[str, float, float]]:
+    
             
